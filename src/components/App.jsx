@@ -1,4 +1,4 @@
-import React, { Component } from "react"
+import React from "react"
 import Cartao from "./Cartao"
 import Creditos from "./Creditos"
 import Loading from "./Loading"
@@ -83,6 +83,7 @@ export default class App extends React.Component {
     }
 
     render() {
+        const buscaRealizada = this.state.raioBuscado !== null
         return (
             <div>
                 <div className='flex flex-column align-items-center p-3'>
@@ -91,11 +92,11 @@ export default class App extends React.Component {
                             RolêRadar
                         </h1>
                     </div>
-                    <p style={estiloSubtitulo}>Descubra o que existe perto de você</p>
+                    <p style={estiloSubtitulo}>Descubra o que existe perto de você!</p>
 
                     <Creditos />
 
-                    <div className="grid w-full mt-4">
+                    <div className="grid w-full mt-4 justify-content-center">
                         <div className="col-12 md:col-6"> {
                             this.state.mensagemDeErro ?
                                 <p className="border border-round p-3 text-center text-red-500">
@@ -122,31 +123,33 @@ export default class App extends React.Component {
                                     </div>
                         }
                         </div>
-                        <div className="col-12 md:col-6"> {
-                            this.state.buscando ?
-                                <Loading mensagem="Procurando lugares..." />
-                                : this.state.erroBusca ?
-                                    <p>${this.state.erroBusca}</p>
-                                    : !this.state.lugares ?
-                                        null
-                                        : this.state.lugares.length === 0 ?
-                                            <p>Nenhum lugar encontrado. Tente aumentar o raio.</p>
-                                            :
-                                            <div>
-                                                <p><strong>{this.obtemResumo()}</strong></p>
-                                                <Cartao cabecalho="Radar">
-                                                    <MapaRadar
-                                                        latitude={this.state.latitude}
-                                                        longitude={this.state.longitude}
-                                                        lugares={this.state.lugares}
-                                                    />
-                                                </Cartao>
-                                                <div className="mt-3">
-                                                    <ListaLugares lugares={this.state.lugares} />
+                        {buscaRealizada && (
+                            <div className="col-12 md:col-6"> {
+                                this.state.buscando ?
+                                    <Loading mensagem="Procurando lugares..." />
+                                    : this.state.erroBusca ?
+                                        <p>{this.state.erroBusca}</p>
+                                        : !this.state.lugares ?
+                                            null
+                                            : this.state.lugares.length === 0 ?
+                                                <p>Nenhum lugar encontrado. Tente aumentar o raio.</p>
+                                                :
+                                                <div>
+                                                    <p><strong>{this.obtemResumo()}</strong></p>
+                                                    <Cartao cabecalho="Radar">
+                                                        <MapaRadar
+                                                            latitude={this.state.latitude}
+                                                            longitude={this.state.longitude}
+                                                            lugares={this.state.lugares}
+                                                        />
+                                                    </Cartao>
+                                                    <div className="mt-3">
+                                                        <ListaLugares lugares={this.state.lugares} />
+                                                    </div>
                                                 </div>
-                                            </div>
-                        }
-                        </div>
+                            }
+                            </div>
+                        )}
                     </div>
 
                     <footer className="w-full text-center mt-4">

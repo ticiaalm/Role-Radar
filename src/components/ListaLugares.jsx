@@ -3,7 +3,7 @@ import Lugar from "./Lugar";
 const ListaLugares = ({ lugares }) => {
     return (
         <div>
-           {lugares.map((lugar, key) => (
+            {lugares.map((lugar, key) => (
                 <Lugar
                     key={lugar.properties.place_id}
                     numero={key + 1}

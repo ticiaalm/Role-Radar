@@ -23,7 +23,7 @@ const formatarDistancia = (distancia) => {
     return `${(distancia / 1000).toFixed(1).replace('.', ',')} km`
 }
 
-const Lugar = ({numero, nome, lugar, endereco, distancia}) => {
+const Lugar = ({ numero, nome, lugar, endereco, distancia }) => {
     return (
         <div className="mb-3">
             <Cartao cabecalho={formatarDistancia(distancia)}>
